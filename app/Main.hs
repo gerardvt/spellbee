@@ -20,25 +20,6 @@ data Config = Config
     , cfgIncludeObscure :: Bool
     } deriving (Show)
 
--- | Print usage information
-usage :: IO ()
-usage = do
-    hPutStrLn stderr "Usage: spellbee <6-outer-letters> <center-letter> [OPTIONS]"
-    hPutStrLn stderr ""
-    hPutStrLn stderr "Options:"
-    hPutStrLn stderr "  --length N        Show only words of length N (can be repeated)"
-    hPutStrLn stderr "  --include-obscure Include obscure words from extended dictionary"
-    hPutStrLn stderr ""
-    hPutStrLn stderr "Examples:"
-    hPutStrLn stderr "  spellbee PNGROM A"
-    hPutStrLn stderr "    Find common words only, grouped by length"
-    hPutStrLn stderr ""
-    hPutStrLn stderr "  spellbee PNGROM A --include-obscure"
-    hPutStrLn stderr "    Include obscure words (marked with [obscure])"
-    hPutStrLn stderr ""
-    hPutStrLn stderr "  spellbee PNGROM A --length 4 --length 7"
-    hPutStrLn stderr "    Find only 4-letter and 7-letter words"
-
 -- | Parse command-line arguments
 parseArgs :: [String] -> Maybe Config
 parseArgs args = do
@@ -84,14 +65,14 @@ main :: IO ()
 main = do
     args <- getArgs
     if "--help" `elem` args || "-h" `elem` args
-        then usage'  -- Show help and exit successfully
+        then usage  -- Show help and exit successfully
         else case parseArgs args of
             Just config -> runSolver config
             Nothing -> usage >> exitFailure
 
 -- | Print usage to stdout (for --help)
-usage' :: IO ()
-usage' = do
+usage :: IO ()
+usage = do
     putStrLn "spellbee - NYT Spelling Bee puzzle solver"
     putStrLn ""
     putStrLn "Usage: spellbee <6-outer-letters> <center-letter> [OPTIONS]"
